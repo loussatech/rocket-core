@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.3] - 2026-12-24
+
+### Ajouté
+- `Security\ApplicationEndpointsInterface` : une brique déclare les adresses qu'un jeton d'application sans impersonation peut appeler, en plus de `GET /api/me` (par exemple une extension de navigateur qui lit une liste et lance un calcul). Sans déclaration, rien ne change.
+
 ## [0.3.2] - 2026-12-18
 
 ### Ajouté
