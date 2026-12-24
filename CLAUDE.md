@@ -3,7 +3,7 @@
 Socle commun des briques du Middleware Rocket (Mailer, Auth, Cloud, Print, bientôt Doc Fusion) : bundle Symfony `rocket/core-bundle` (`src/`, `config/`, `migrations/`, namespace `Rocket\Core`) et layer Nuxt `@rocket/core` (`nuxt/`). Chaque changement touche toutes les briques : rester additif et rétrocompatible dans une version corrective.
 
 ## Repères
-- Extension par interfaces : `Dashboard\DashboardSectionInterface`, `Health\ServiceProbeInterface`, `Command\DemoSeederInterface`, `Scheduler\RecurringTaskProviderInterface`, `Embed\EmbedEndpointsInterface`. Front : `rocket.extensions` (`nuxt/app/types/extensions.ts`, `useRocketExtensions`).
+- Extension par interfaces : `Dashboard\DashboardSectionInterface`, `Health\ServiceProbeInterface`, `Command\DemoSeederInterface`, `Scheduler\RecurringTaskProviderInterface`, `Embed\EmbedEndpointsInterface`, `Security\ApplicationEndpointsInterface`. Front : `rocket.extensions` (`nuxt/app/types/extensions.ts`, `useRocketExtensions`).
 - Modes autonome / suite (`ROCKET_AUTH_URL`) : `src/Suite`, `src/Oidc`, back-channel logout, jetons client credentials (`ServiceTokenProvider`, `SuiteAccessTokens`).
 - Application de test : `tests/App` (Kernel, config, `bin/console`) ; tests `tests/Functional`, `tests/Integration`.
 - Coffre des secrets : `Secrets\SecretVault` (`get`, `getOrEnv`…), `SecretsKeyring` (`ROCKET_SECRETS_KEY`, rotation), `SecretController` (`/api/secrets`, admin), commandes `rocket:secrets:*` ; front `pages/secrets.vue`, `SecretField`. À ne pas confondre avec `Security\SecretBox` (LDAP, OIDC).

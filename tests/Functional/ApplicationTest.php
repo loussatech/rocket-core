@@ -60,6 +60,19 @@ final class ApplicationTest extends WebTestCase
         $this->assertStatus(403);
     }
 
+    public function testApplicationReachesTheEndpointsTheBrickDeclares(): void
+    {
+        [, $token] = $this->createApplication(canImpersonate: false);
+
+        // tests/Support/ApplicationEndpoints: the version, and nothing more.
+        $this->api('GET', '/api/system/version', authorization: 'Bearer '.$token);
+        $this->assertStatus(200);
+        $this->api('GET', '/api/system/update', authorization: 'Bearer '.$token);
+        $this->assertStatus(403);
+        $this->api('GET', '/api/dashboard', authorization: 'Bearer '.$token);
+        $this->assertStatus(403);
+    }
+
     public function testImpersonationRequiresPermission(): void
     {
         $this->createUser('alice@example.org');
